@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3 Banhos de Pomba Gira Gratuitos · Flor da Encruzilhada</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --preto: #07050a;
+  --vinho: #140510;
+  --vermelho: #8b1a1a;
+  --vermelho-vivo: #c0392b;
+  --dourado: #c9a84c;
+  --dourado-claro: #e8cc7a;
+  --branco: #faf7f2;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Lora', Georgia, serif;
+  background: var(--preto);
+  color: var(--branco);
+  overflow-x: hidden;
+  font-size: 18px;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px 70px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 60%, rgba(139,26,26,0.5) 0%, rgba(80,5,15,0.3) 40%, transparent 70%),
+    var(--preto);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c9a84c' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.hero > * { position: relative; z-index: 1; }
+
+.hero-tag {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--dourado);
+  text-transform: uppercase;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.2s;
+}
+
+.hero-capa {
+  width: min(260px, 58vw);
+  filter: drop-shadow(0 24px 60px rgba(139,26,26,0.7)) drop-shadow(0 0 40px rgba(139,26,26,0.3));
+  opacity: 0;
+  animation: fadeUp 1s ease forwards 0.4s;
+  margin-bottom: 40px;
+  border-radius: 4px;
+}
+
+.hero-tag-gratuito {
+  display: inline-block;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.35);
+  color: var(--dourado-claro);
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  padding: 8px 24px;
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards 0.6s;
+}
+
+.hero-pergunta {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(15px, 2.5vw, 19px);
+  color: rgba(240,223,160,0.65);
+  margin-bottom: 8px;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards 0.7s;
+}
+
+.hero-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 5.5vw, 52px);
+  font-weight: 700;
+  color: var(--branco);
+  line-height: 1.15;
+  max-width: 640px;
+  margin: 0 auto 10px;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards 0.8s;
+}
+
+.hero-titulo em { color: var(--dourado-claro); font-style: italic; }
+
+.hero-linha {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--dourado), transparent);
+  margin: 28px auto;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards 1s;
+}
+
+.hero-sub {
+  font-family: 'Lora', serif;
+  font-size: clamp(17px, 2.5vw, 20px);
+  color: rgba(240,223,160,0.72);
+  max-width: 520px;
+  margin: 0 auto 40px;
+  line-height: 1.8;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards 1.1s;
+}
+
+.btn-cta {
+  display: inline-block;
+  padding: 20px 52px;
+  background: linear-gradient(135deg, var(--vermelho-vivo) 0%, var(--vermelho) 100%);
+  color: white;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 36px rgba(192,57,43,0.45);
+  opacity: 0;
+  animation: fadeUp 1s ease forwards 1.25s;
+}
+
+.btn-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 50px rgba(192,57,43,0.6);
+}
+
+.hero-micro {
+  margin-top: 14px;
+  font-family: 'Lora', serif;
+  font-size: 13px;
+  color: rgba(240,223,160,0.3);
+  opacity: 0;
+  animation: fadeUp 1s ease forwards 1.4s;
+}
+
+/* DESMISTIFICA */
+.desmistifica {
+  background: linear-gradient(180deg, var(--preto) 0%, var(--vinho) 100%);
+  padding: 80px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.desmistifica::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.04) 0%, transparent 60%);
+}
+
+.desmistifica > * { position: relative; z-index: 1; }
+
+.container { max-width: 620px; margin: 0 auto; }
+
+.secao-tag {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: var(--vermelho-vivo);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.secao-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 700;
+  color: var(--dourado-claro);
+  line-height: 1.25;
+  margin-bottom: 32px;
+}
+
+.divisor {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--dourado), transparent);
+  margin: 16px auto 44px;
+}
+
+.desmistifica-texto {
+  font-family: 'Lora', serif;
+  font-size: clamp(17px, 2.5vw, 19px);
+  line-height: 1.9;
+  color: rgba(240,223,160,0.8);
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.desmistifica-texto strong { color: var(--dourado-claro); }
+
+.desmistifica-destaque {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(18px, 2.8vw, 23px);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--branco);
+  line-height: 1.65;
+  padding: 28px 32px;
+  border-left: 3px solid var(--vermelho);
+  background: rgba(139,26,26,0.1);
+  text-align: left;
+  margin: 36px 0;
+}
+
+/* OS BANHOS */
+.os-banhos {
+  background: var(--vinho);
+  padding: 80px 24px;
+  position: relative;
+}
+
+.os-banhos::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.15), transparent);
+}
+
+.banhos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.banho-item {
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(201,168,76,0.1);
+  border-left: 3px solid var(--vermelho);
+  padding: 24px 26px;
+  text-align: left;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.banho-item:hover {
+  background: rgba(139,26,26,0.08);
+  border-left-color: var(--dourado);
+}
+
+.banho-nome {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--dourado);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.banho-desc {
+  font-family: 'Lora', serif;
+  font-size: 17px;
+  line-height: 1.8;
+  color: rgba(240,223,160,0.82);
+}
+
+/* COMO FUNCIONA */
+.como-funciona {
+  background: linear-gradient(180deg, var(--vinho) 0%, #0d0410 100%);
+  padding: 80px 24px;
+  position: relative;
+}
+
+.passos {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 560px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.passos::before {
+  content: '';
+  position: absolute;
+  left: 21px;
+  top: 44px;
+  bottom: 44px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--vermelho), rgba(201,168,76,0.3), var(--vermelho));
+}
+
+.passo {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 22px 0;
+  position: relative;
+}
+
+.passo-num {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(201,168,76,0.35);
+  background: #0d0410;
+  color: var(--dourado-claro);
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.passo-titulo {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--dourado);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.passo-texto {
+  font-family: 'Lora', serif;
+  font-size: 17px;
+  line-height: 1.8;
+  color: rgba(240,223,160,0.78);
+}
+
+.passo-texto strong { color: var(--dourado-claro); }
+
+/* CTA FINAL */
+.cta-final {
+  background: linear-gradient(180deg, #0d0410 0%, #0a0508 100%);
+  padding: 88px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-final::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(139,26,26,0.28) 0%, transparent 65%);
+}
+
+.cta-final > * { position: relative; z-index: 1; }
+
+.cta-frase {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 4vw, 36px);
+  font-weight: 700;
+  color: var(--branco);
+  line-height: 1.35;
+  max-width: 540px;
+  margin: 0 auto 14px;
+}
+
+.cta-frase em { color: var(--dourado-claro); font-style: italic; }
+
+.cta-sub {
+  font-family: 'Lora', serif;
+  font-size: clamp(16px, 2.5vw, 19px);
+  color: rgba(240,223,160,0.5);
+  margin-bottom: 40px;
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.75;
+}
+
+.btn-cta-final {
+  display: inline-block;
+  padding: 20px 56px;
+  background: linear-gradient(135deg, var(--vermelho-vivo) 0%, var(--vermelho) 100%);
+  color: white;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 36px rgba(192,57,43,0.45);
+}
+
+.btn-cta-final:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 50px rgba(192,57,43,0.6);
+}
+
+.cta-micro {
+  margin-top: 14px;
+  font-family: 'Lora', serif;
+  font-size: 13px;
+  color: rgba(240,223,160,0.28);
+}
+
+/* FOOTER */
+footer {
+  background: #050305;
+  padding: 36px 24px 28px;
+  text-align: center;
+  border-top: 1px solid rgba(201,168,76,0.06);
+}
+
+.footer-redes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-redes a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(201,168,76,0.18);
+  border-radius: 50%;
+  opacity: 0.45;
+  transition: opacity 0.3s, border-color 0.3s, background 0.3s;
+  text-decoration: none;
+}
+
+.footer-redes a:hover {
+  opacity: 1;
+  border-color: rgba(201,168,76,0.5);
+  background: rgba(201,168,76,0.05);
+}
+
+.footer-redes svg {
+  width: 17px;
+  height: 17px;
+  fill: var(--dourado);
+}
+
+footer p {
+  font-family: 'Lora', serif;
+  font-size: 12px;
+  color: rgba(240,223,160,0.18);
+  margin-bottom: 4px;
+}
+
+/* REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-tag">Flor da Encruzilhada · Presente Gratuito</p>
+
+  <img
+    class="hero-capa"
+    src="capa-3-banhos.png"
+    alt="3 Banhos de Pomba Gira para Você Voltar a se Sentir Desejada"
+  >
+
+  <div class="hero-tag-gratuito">✦ e-book gratuito ✦</div>
+
+  <p class="hero-pergunta">Quando foi a última vez que você se sentiu</p>
+  <h1 class="hero-titulo"><em>verdadeiramente desejada?</em></h1>
+
+  <div class="hero-linha"></div>
+
+  <p class="hero-sub">
+    Três banhos de Pomba Gira com ervas, orações e passo a passo completo
+    para você voltar a se sentir bonita por dentro, presente
+    e atraente do jeito que você sabe que consegue ser.
+  </p>
+
+  <a href="https://forms.gle/owekztanfgSbu7hN7" class="btn-cta">
+    ✦ Quero receber meu presente agora
+  </a>
+
+  <p class="hero-micro">🔒 Gratuito · Sem spam · Acesso imediato</p>
+</section>
+
+<!-- DESMISTIFICA POMBA GIRA -->
+<section class="desmistifica">
+  <div class="container">
+
+    <span class="secao-tag reveal">Antes de tudo</span>
+    <h2 class="secao-titulo reveal">Pomba Gira não é o que<br>te ensinaram a temer.</h2>
+    <div class="divisor"></div>
+
+    <p class="desmistifica-texto reveal">
+      A maioria das mulheres ouviu sobre Pomba Gira cercada de medo.
+      Disseram que era coisa de macumba, que era perigosa, que só servia
+      pra prender alguém ou causar mal a outra pessoa.
+    </p>
+
+    <p class="desmistifica-texto reveal">
+      Isso não é verdade. <strong>Pomba Gira é um arquétipo de poder feminino.</strong>
+      Ela representa a mulher que se conhece, que não pede licença pra ocupar espaço,
+      que é desejada sem precisar se diminuir pra isso.
+      A mulher que sabe o que vale.
+    </p>
+
+    <div class="desmistifica-destaque reveal">
+      "Ela não veio te ensinar a prender ninguém.
+      Ela veio te lembrar de quem você era
+      antes de aprender a ser pequena."
+    </div>
+
+    <p class="desmistifica-texto reveal">
+      Os banhos não são magia negra. São rituais de reconexão.
+      Com ervas, água e oração você limpa o que está pesando,
+      abre o que está fechado e acende de novo o que apagou.
+      <strong>Sem precisar de experiência, sem medo, sem complicação.</strong>
+    </p>
+
+  </div>
+</section>
+
+<!-- OS 3 BANHOS -->
+<section class="os-banhos">
+  <div class="container" style="text-align:center;">
+
+    <span class="secao-tag reveal">O que você vai receber</span>
+    <h2 class="secao-titulo reveal" style="color: var(--dourado-claro);">Três banhos. Três recomeços.</h2>
+    <div class="divisor"></div>
+
+    <div class="banhos-lista reveal">
+
+      <div class="banho-item">
+        <p class="banho-nome">Banho 01 · Presença</p>
+        <p class="banho-desc">Para você voltar a ser notada quando entra num lugar.
+        Aquela sensação de ocupar o espaço com leveza e chamar atenção
+        sem precisar fazer esforço pra isso.</p>
+      </div>
+
+      <div class="banho-item">
+        <p class="banho-nome">Banho 02 · Cura do Amor Próprio</p>
+        <p class="banho-desc">Para limpar o que a dor deixou e voltar a se querer.
+        Porque nenhum banho de magnetismo funciona enquanto você
+        ainda não acredita que merece o que está pedindo.</p>
+      </div>
+
+      <div class="banho-item">
+        <p class="banho-nome">Banho 03 · Fogo Feminino</p>
+        <p class="banho-desc">Para ativar o magnetismo e atrair quem te merece.
+        Não é sobre seduzir qualquer um. É sobre se tornar irresistível
+        pra quem tem o nível de te reconhecer de verdade.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="como-funciona">
+  <div class="container" style="text-align:center;">
+
+    <span class="secao-tag reveal">Como funciona</span>
+    <h2 class="secao-titulo reveal" style="color: var(--dourado-claro);">É mais simples do que você imagina.</h2>
+    <div class="divisor"></div>
+
+    <div class="passos reveal">
+
+      <div class="passo">
+        <div class="passo-num">01</div>
+        <div class="passo-conteudo">
+          <p class="passo-titulo">Escolhe qual banho fazer</p>
+          <p class="passo-texto">Você lê as três descrições e escolhe
+          <strong>pelo que mais faz sentido pra você agora.</strong></p>
+        </div>
+      </div>
+
+      <div class="passo">
+        <div class="passo-num">02</div>
+        <div class="passo-conteudo">
+          <p class="passo-titulo">Separa as ervas</p>
+          <p class="passo-texto">São ervas e flores simples que você encontra
+          <strong>em qualquer mercado ou feira.</strong>
+          Tudo listado com clareza no e-book.</p>
+        </div>
+      </div>
+
+      <div class="passo">
+        <div class="passo-num">03</div>
+        <div class="passo-conteudo">
+          <p class="passo-titulo">Faz o banho com a oração</p>
+          <p class="passo-texto">Cada banho tem sua oração. Você não precisa
+          saber nada de espiritualidade antes.
+          <strong>Só precisa de presença e fé.</strong></p>
+        </div>
+      </div>
+
+      <div class="passo">
+        <div class="passo-num">04</div>
+        <div class="passo-conteudo">
+          <p class="passo-titulo">Sente a diferença</p>
+          <p class="passo-texto">Não é uma transformação barulhenta.
+          É aquela sensação de ter tirado um peso
+          <strong>que você nem sabia que estava carregando.</strong></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <h2 class="cta-frase reveal">
+    O fogo de se sentir desejada<br>
+    ainda mora <em>dentro de você.</em>
+  </h2>
+  <p class="cta-sub reveal">
+    Esses 3 banhos são o começo.
+    Gratuitos, completos e prontos pra você fazer ainda hoje.
+  </p>
+  <a href="https://forms.gle/owekztanfgSbu7hN7" class="btn-cta-final reveal">
+    ✦ Quero meus 3 banhos gratuitos ✦
+  </a>
+  <p class="cta-micro reveal">🔒 Gratuito · Sem spam · Acesso imediato</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-redes">
+
+    <a href="https://www.instagram.com/flordaencruzilhada/" target="_blank" rel="noopener" title="Instagram">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </a>
+
+    <a href="https://www.youtube.com/@flordaencruzilhada" target="_blank" rel="noopener" title="YouTube">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+    </a>
+
+    <a href="https://www.tiktok.com/@flordaencruzilhada" target="_blank" rel="noopener" title="TikTok">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+    </a>
+
+    <a href="https://br.pinterest.com/flordaencruzilhada/" target="_blank" rel="noopener" title="Pinterest">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+    </a>
+
+  </div>
+  <p>© 2025 Flor da Encruzilhada · Todos os direitos reservados</p>
+  <p>Este material é gratuito. Seus dados estão protegidos.</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
